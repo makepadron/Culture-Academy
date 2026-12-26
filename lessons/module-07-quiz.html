@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f1eee9;--muted:#b0aea8;--rule:#393936;--paper:#121212;--mono:ui-monospace,Consolas,'Courier New',monospace;--sans:'Helvetica Neue','Segoe UI',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 86% 0,rgba(168,168,166,.075),transparent 30rem),#121212}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.skip{position:absolute;background:white;color:#111;top:.5rem;left:.5rem;transform:translateY(-200%);padding:.5rem 1rem;z-index:10}.skip:focus{transform:none}
+.wrap{width:min(1232px,calc(100% - 9vw));margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:84px;border-bottom:1px solid var(--rule)}
+.brand{font:650 17px/1 var(--sans);letter-spacing:-.05em;text-decoration:none}.brand span{font-weight:300;letter-spacing:-.045em}
+.micro,.crumbs,.kicker,.side h2,.counter{font:500 11px/1.55 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.micro,.crumbs,.side h2,.counter{color:var(--muted)}
+.hero{padding:clamp(34px,6.6vw,92px) 0 clamp(32px,5vw,62px)}
+.crumbs{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-transform:none;letter-spacing:.02em;margin:0 0 34px}
+.crumbs a{text-decoration:none}.crumbs a:hover,.back:hover{text-decoration:underline}
+.kicker{margin:0 0 13px;color:#c5c2bc}.hero h1{font-size:clamp(39px,5.75vw,79px);line-height:1.04;font-weight:450;letter-spacing:-.054em;max-width:22ch;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.reader{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(178px,.7fr) minmax(0,2.1fr);gap:clamp(28px,6vw,108px);align-items:start;padding:clamp(28px,4.6vw,65px) 0 70px}
+.side{position:sticky;top:24px;min-width:0}.side h2{margin:0 0 .65rem}.modname{font-size:19px;line-height:1.35;letter-spacing:-.023em;margin:.55em 0;max-width:22ch}
+.pips{display:flex;flex-flow:row wrap;gap:6px;max-width:244px;margin:20px 0}
+.pips a{display:grid;place-items:center;min-height:37px;min-width:37px;padding:4px;font:12px var(--mono);color:var(--muted);border:1px solid var(--rule);border-radius:4px;text-decoration:none}
+.pips a:hover{color:white;border-color:#aaa}.pips [aria-current=page]{background:#e8e7e4;color:#161616;border-color:#e8e7e4}
+.back{display:inline-flex;align-items:center;gap:8px;color:#e3e1dd;text-decoration:none;min-height:44px;font-size:14px}
+.content{width:min(100%,75ch);min-width:0;overflow-wrap:anywhere}
+article{font-size:clamp(17px,1.3vw,20px);line-height:1.73;letter-spacing:.002em;color:#dfdedb}
+article>:first-child{margin-top:0}article p{margin:0 0 1.15em}article h2,article h3,article h4{line-height:1.2;color:var(--ink);font-weight:550;letter-spacing:-.034em;margin:1.5em 0 .5em}
+article h2{font-size:1.52em}article h3{font-size:1.23em}article ul,article ol{padding-inline-start:1.5em;margin:0 0 1.3em}article li{margin:.48em 0;padding-left:.2em}
+article strong{color:#f5f4f1}article blockquote{margin:1.3em 0;padding:.3em 0 .3em 1em;border-left:2px solid #8e8d88}article blockquote p:last-child{margin:0}
+article table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.88em}td,th{padding:.5em .8em;border:1px solid var(--rule);text-align:left;vertical-align:top}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere}article code{font: .88em var(--mono)}article img{max-width:100%;height:auto}
+article details{padding:.75em 0;border-top:1px solid var(--rule)}article summary{cursor:pointer;color:var(--ink);font-weight:600}article details[open] summary{margin-bottom:.55em}
+.end{margin-top:clamp(42px,5.5vw,72px);border-top:1px solid var(--rule);padding-top:23px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:11px}
+.btn{display:inline-flex;gap:14px;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border:1px solid #615f5b;border-radius:8px;text-decoration:none;color:var(--ink);background:linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.022));font-weight:550;font-size:15px;transition:background .16s ease,color .16s ease}
+.btn:hover{background:#333331}.btn.next{background:#e9e8e5;border-color:#e9e8e5;color:#111}.btn.next:hover{background:white}
+.counter{display:block;margin:20px 0 0;text-transform:none;letter-spacing:.02em}
+@media(max-width:740px){.top{min-height:64px}.wrap{width:calc(100% - 36px)}.hero{padding-top:26px}.crumbs{margin-bottom:24px}.reader{grid-template-columns:1fr;gap:28px;padding-top:20px}.side{position:static;border-bottom:1px solid var(--rule);padding-bottom:14px}.side h2,.modname{display:none}.pips{max-width:none;margin:0 0 6px;gap:5px}.side .back{min-height:36px}.content{max-width:100%}.micro{font-size:10px}}
+@media(max-width:360px){.wrap{width:calc(100% - 28px)}.micro{letter-spacing:.025em}.btn{padding:9px 11px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{body{background:white;color:black}.top,.side,.crumbs,.end,.skip{display:none}.wrap,.content{width:100%;max-width:none}.reader{display:block;border:none}.hero{padding:0 0 1rem}.hero h1{font-size:28pt}.kicker,article,article strong,article h2,article h3{color:black}article{font-size:11pt}}
+
+[hidden]{display:none!important}.quiz-space{padding-bottom:64px}.quiz-col{width:min(100%,78ch)}
+#quiz-locked,.scorecard{border-block:1px solid var(--rule);padding:24px 0 32px}.quiz-lead,.score-note{color:var(--muted);max-width:60ch}
+fieldset{border:0;border-bottom:1px solid var(--rule);margin:0 0 34px;padding:0 0 26px;min-width:0;scroll-margin-top:16px}
+legend{font-size:clamp(20px,2.4vw,27px);line-height:1.26;font-weight:550;letter-spacing:-.025em;padding:0;margin:0 0 18px;width:100%}
+.qnum{display:block;color:var(--muted);font:500 11px/1.5 var(--mono);letter-spacing:.08em;margin-bottom:8px}
+.choice{display:grid;grid-template-columns:16px 21px 1fr;align-items:baseline;gap:12px;padding:10px 12px;min-height:44px;border:1px solid transparent;border-radius:4px;cursor:pointer}
+.choice:hover{background:#1b1b1b}.choice:has(input:checked){border-color:#686762;background:#252524}
+.choice:focus-within{outline:2px solid #e6e5e1;outline-offset:0}.choice input{margin:0;accent-color:#e6e5e1}.choice .letter{font:12px var(--mono);color:var(--muted)}button.btn{font-family:inherit;cursor:pointer}
+progress{display:block;width:min(100%,200px);height:5px;margin:12px 0;accent-color:#e0e0df}
+.scorecard h2{margin:.25rem 0 1.4rem;font-size:clamp(44px,6vw,78px);font-weight:500;line-height:1}
+.review-list{list-style:none;padding:0;margin:1.5em 0 2em}.review-list li{padding:1em 0;border-top:1px solid var(--rule)}.review-list li::marker{font-size:0}
+.review-list b,.review-list span{display:block}.review-list span{margin:.3em 0 0}.review-status{color:var(--muted);font:11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6em!important}
+.quiz-nav{margin-top:24px;display:flex;flex-flow:row wrap;gap:12px}
+</style><script src="module-07-progress.js" defer></script><link rel="stylesheet" href="../assets/module-cover.css">
+<title>Тест 07: Анализ доменов и сайтов | Culture Academy</title>
+<meta name="description" content="Итоговый тест по модулю 07 «Анализ доменов и сайтов»: 12 вопросов, самопроверка и разбор ответов.">
+<meta name="robots" content="noindex,follow">
+<link rel="preload" as="image" href="../assets/module-cover.png" fetchpriority="high">
+<!-- CA_PUBLIC_URLS -->
+<!-- /CA_PUBLIC_URLS -->
+<link rel="icon" type="image/svg+xml" href="../assets/academy-icon.svg">
+</head>
+<body data-module-quiz><a class="skip" href="#quiz-main">К тесту</a><div class="wrap quiz-space">
+<header class="top"><a class="brand" href="../index.html">Culture <span>Academy</span></a><span class="micro">Открытая академия / OSINT</span></header>
+<main id="quiz-main"><div class="hero"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span>/</span><a href="../index.html#mist-screen">Каталог</a><span>/</span><a href="module-07.html">Модуль 7</a><span>/</span><span aria-current="page">Тест</span></nav>
+<p class="kicker">Модуль 07 / Самопроверка</p><h1>Тест по модулю 7</h1></div>
+<div id="quiz-locked"><h2>Сначала пройдите модуль</h2><p class="quiz-lead">Тест откроется после всех одиннадцати страниц. Завершайте каждую кнопкой «Продолжить».</p>
+<div class="quiz-nav"><a class="btn next" href="module-07.html">Перейти к обучению</a><a class="btn" href="../index.html#mist-screen">Вернуться в каталог</a></div>
+<noscript><p>Для интерактивного теста включите JavaScript в браузере.</p></noscript></div>
+<div id="module-quiz" hidden><div class="reader"><aside class="side"><h2>Самопроверка</h2><p class="modname">Анализ доменов и сайтов</p><p class="counter" id="quiz-count">Отвечено: 0 из 12</p><progress id="quiz-bar" value="0" max="12" aria-label="Количество отвеченных вопросов"></progress>
+<a class="back" href="module-07-step-11.html">← Назад к уроку</a><br><a class="back" href="../index.html#mist-screen">Вернуться в каталог</a></aside>
+<div class="quiz-col"><form id="quiz-form" autocomplete="off"><p class="quiz-lead" style="margin:0 0 2.2em">Выберите по одному ответу на каждый вопрос. За верный ответ начисляется один балл.</p>
+<fieldset id="q1"><legend><span class="qnum">ВОПРОС 01 / 12</span><span class="question-text">Какой вывод поддерживает поле «регистратор» в карточке Р?</span></legend><label class="choice"><input required type="radio" name="q1" value="A"><span class="letter">A)</span><span class="answer-text">Кто написал редакционную заметку</span></label><label class="choice"><input required type="radio" name="q1" value="B"><span class="letter">B)</span><span class="answer-text">Какая организация обслуживает регистрацию имени</span></label><label class="choice"><input required type="radio" name="q1" value="C"><span class="letter">C)</span><span class="answer-text">Кто приобрёл права на архив журнала</span></label><label class="choice"><input required type="radio" name="q1" value="D"><span class="letter">D)</span><span class="answer-text">Кто читает письма на сайте</span></label></fieldset><fieldset id="q2"><legend><span class="qnum">ВОПРОС 02 / 12</span><span class="question-text">В открытой регистрационной записи не указан владелец. Что можно записать?</span></legend><label class="choice"><input required type="radio" name="q2" value="A"><span class="letter">A)</span><span class="answer-text">Поле не опубликовано в этой записи</span></label><label class="choice"><input required type="radio" name="q2" value="B"><span class="letter">B)</span><span class="answer-text">Домен никому не принадлежит</span></label><label class="choice"><input required type="radio" name="q2" value="C"><span class="letter">C)</span><span class="answer-text">Регистрация истекла</span></label><label class="choice"><input required type="radio" name="q2" value="D"><span class="letter">D)</span><span class="answer-text">Владельцем является автор главной страницы</span></label></fieldset><fieldset id="q3"><legend><span class="qnum">ВОПРОС 03 / 12</span><span class="question-text">Что показывает MX в карточке Д?</span></legend><label class="choice"><input required type="radio" name="q3" value="A"><span class="letter">A)</span><span class="answer-text">Адрес главной страницы журнала</span></label><label class="choice"><input required type="radio" name="q3" value="B"><span class="letter">B)</span><span class="answer-text">Указанный почтовый обменник</span></label><label class="choice"><input required type="radio" name="q3" value="C"><span class="letter">C)</span><span class="answer-text">Список пользователей почты</span></label><label class="choice"><input required type="radio" name="q3" value="D"><span class="letter">D)</span><span class="answer-text">Имя регистратора</span></label></fieldset><fieldset id="q4"><legend><span class="qnum">ВОПРОС 04 / 12</span><span class="question-text">Какое утверждение можно проверить по карточке С?</span></legend><label class="choice"><input required type="radio" name="q4" value="A"><span class="letter">A)</span><span class="answer-text">В журнальной записи о сертификате фигурирует polka.example</span></label><label class="choice"><input required type="radio" name="q4" value="B"><span class="letter">B)</span><span class="answer-text">Каталог работал с 20 августа</span></label><label class="choice"><input required type="radio" name="q4" value="C"><span class="letter">C)</span><span class="answer-text">Права на выпуски перешли владельцу домена</span></label><label class="choice"><input required type="radio" name="q4" value="D"><span class="letter">D)</span><span class="answer-text">Все страницы сайта были доступны</span></label></fieldset><fieldset id="q5"><legend><span class="qnum">ВОПРОС 05 / 12</span><span class="question-text">Что из перечисленного не следует из записи CT?</span></legend><label class="choice"><input required type="radio" name="q5" value="A"><span class="letter">A)</span><span class="answer-text">Перечисленное в сертификате имя можно прочитать</span></label><label class="choice"><input required type="radio" name="q5" value="B"><span class="letter">B)</span><span class="answer-text">Можно отделить отметку журнала от даты редакционного объявления</span></label><label class="choice"><input required type="radio" name="q5" value="C"><span class="letter">C)</span><span class="answer-text">Известен полный список действующих страниц сайта</span></label><label class="choice"><input required type="radio" name="q5" value="D"><span class="letter">D)</span><span class="answer-text">Запись можно описать как источник о сертификате</span></label></fieldset><fieldset id="q6"><legend><span class="qnum">ВОПРОС 06 / 12</span><span class="question-text">К какой дате относится число 4 сентября в карточке А?</span></legend><label class="choice"><input required type="radio" name="q6" value="A"><span class="letter">A)</span><span class="answer-text">Регистрация домена</span></label><label class="choice"><input required type="radio" name="q6" value="B"><span class="letter">B)</span><span class="answer-text">Сохранение архивного снимка</span></label><label class="choice"><input required type="radio" name="q6" value="C"><span class="letter">C)</span><span class="answer-text">Открытие выставки</span></label><label class="choice"><input required type="radio" name="q6" value="D"><span class="letter">D)</span><span class="answer-text">Запланированный перенос</span></label></fieldset><fieldset id="q7"><legend><span class="qnum">ВОПРОС 07 / 12</span><span class="question-text">Какое свидетельство прямо связывает старую страницу журнала с новым адресом каталога?</span></legend><label class="choice"><input required type="radio" name="q7" value="A"><span class="letter">A)</span><span class="answer-text">Редакционное объявление в карточке А</span></label><label class="choice"><input required type="radio" name="q7" value="B"><span class="letter">B)</span><span class="answer-text">Совпадение почтового обменника в Д</span></label><label class="choice"><input required type="radio" name="q7" value="C"><span class="letter">C)</span><span class="answer-text">Дата регистрации в Р</span></label><label class="choice"><input required type="radio" name="q7" value="D"><span class="letter">D)</span><span class="answer-text">Одна и та же категория адресов</span></label></fieldset><fieldset id="q8"><legend><span class="qnum">ВОПРОС 08 / 12</span><span class="question-text">Почему заметка В не доказывает независимо, что каталог открылся 10 сентября?</span></legend><label class="choice"><input required type="radio" name="q8" value="A"><span class="letter">A)</span><span class="answer-text">Позднюю заметку вообще нельзя цитировать</span></label><label class="choice"><input required type="radio" name="q8" value="B"><span class="letter">B)</span><span class="answer-text">Любая газетная заметка ненадёжна</span></label><label class="choice"><input required type="radio" name="q8" value="C"><span class="letter">C)</span><span class="answer-text">Она относится к другому журналу</span></label><label class="choice"><input required type="radio" name="q8" value="D"><span class="letter">D)</span><span class="answer-text">Она опирается на раннее объявление, а не на проверку открытия</span></label></fieldset><fieldset id="q9"><legend><span class="qnum">ВОПРОС 09 / 12</span><span class="question-text">Почему общий IP или MX двух сайтов не доказывает общего владельца?</span></legend><label class="choice"><input required type="radio" name="q9" value="A"><span class="letter">A)</span><span class="answer-text">Одной инфраструктурной услугой могут пользоваться независимые клиенты</span></label><label class="choice"><input required type="radio" name="q9" value="B"><span class="letter">B)</span><span class="answer-text">Доменные имена бывают только у одного издателя</span></label><label class="choice"><input required type="radio" name="q9" value="C"><span class="letter">C)</span><span class="answer-text">DNS-записи никогда не изменяются</span></label><label class="choice"><input required type="radio" name="q9" value="D"><span class="letter">D)</span><span class="answer-text">Адреса всегда выделены одному сайту</span></label></fieldset><fieldset id="q10"><legend><span class="qnum">ВОПРОС 10 / 12</span><span class="question-text">Что именно видно в снимке Б?</span></legend><label class="choice"><input required type="radio" name="q10" value="A"><span class="letter">A)</span><span class="answer-text">Полные тексты всех номеров</span></label><label class="choice"><input required type="radio" name="q10" value="B"><span class="letter">B)</span><span class="answer-text">Страница каталога и карточки двух выпусков</span></label><label class="choice"><input required type="radio" name="q10" value="C"><span class="letter">C)</span><span class="answer-text">Договор о передаче прав</span></label><label class="choice"><input required type="radio" name="q10" value="D"><span class="letter">D)</span><span class="answer-text">Точное время первого запуска</span></label></fieldset><fieldset id="q11"><legend><span class="qnum">ВОПРОС 11 / 12</span><span class="question-text">Что делать с непубличной рабочей ссылкой, если её предлагают отправить в сторонний сервис архивирования?</span></legend><label class="choice"><input required type="radio" name="q11" value="A"><span class="letter">A)</span><span class="answer-text">Всегда отправлять, чтобы получить дату</span></label><label class="choice"><input required type="radio" name="q11" value="B"><span class="letter">B)</span><span class="answer-text">Не передавать её в рамках этой проверки</span></label><label class="choice"><input required type="radio" name="q11" value="C"><span class="letter">C)</span><span class="answer-text">Считать адрес публичным, если он открывается у редактора</span></label><label class="choice"><input required type="radio" name="q11" value="D"><span class="letter">D)</span><span class="answer-text">Разместить ссылку прямо в справке для читателей</span></label></fieldset><fieldset id="q12"><legend><span class="qnum">ВОПРОС 12 / 12</span><span class="question-text">Какой итог по учебным карточкам обоснован лучше всего?</span></legend><label class="choice"><input required type="radio" name="q12" value="A"><span class="letter">A)</span><span class="answer-text">Журнал начал выходить в день регистрации домена</span></label><label class="choice"><input required type="radio" name="q12" value="B"><span class="letter">B)</span><span class="answer-text">Перенос был объявлен на 10 сентября; каталог виден в снимке от 12 сентября</span></label><label class="choice"><input required type="radio" name="q12" value="C"><span class="letter">C)</span><span class="answer-text">Два домена принадлежат одной организации, потому что у них общий MX</span></label><label class="choice"><input required type="radio" name="q12" value="D"><span class="letter">D)</span><span class="answer-text">В новой версии открываются все прежние файлы</span></label></fieldset><button class="btn next" type="submit">Проверить ответы</button></form>
+<section id="quiz-result" aria-label="Результат теста" hidden><div class="scorecard"><p class="kicker">Ваш результат</p><h2 id="quiz-score" tabindex="-1"></h2><p class="score-note" id="quiz-note"></p></div><h3>Разбор ответов</h3><ol class="review-list" id="quiz-review"></ol><div class="quiz-nav"><button class="btn next" type="button" id="quiz-retry">Пройти ещё раз</button><a class="btn" href="../index.html#mist-screen">Вернуться в каталог</a></div></section>
+</div></div></div></main></div><script>
+(() => {
+  'use strict';
+  const key = 'BABACBADABBB'.split('');
+  const wrapper = document.getElementById('module-quiz');
+  const form = document.getElementById('quiz-form');
+  const result = document.getElementById('quiz-result');
+  const score = document.getElementById('quiz-score');
+  const review = document.getElementById('quiz-review');
+  const count = document.getElementById('quiz-count');
+  const bar = document.getElementById('quiz-bar');
+  const groups = Array.from(form.querySelectorAll('fieldset'));
+  const answered = () => groups.filter(f => f.querySelector('input:checked')).length;
+  function refresh() {
+    bar.value = answered();
+    count.textContent = 'Отвечено: ' + bar.value + ' из ' + groups.length;
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  form.addEventListener('change', refresh);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (wrapper.hidden || !result.hidden || !form.reportValidity() || answered() !== groups.length) return;
+    let points = 0;
+    review.replaceChildren();
+    groups.forEach((f,i) => {
+      const chosen = f.querySelector('input:checked');
+      const correct = f.querySelector('input[value="' + key[i] + '"]');
+      const ok = chosen.value === key[i];
+      if (ok) points++;
+      const item = document.createElement('li');
+      const status = document.createElement('span');
+      status.className = 'review-status';
+      status.textContent = (i+1) + ' / ' + (ok ? 'Верно' : 'Ошибка');
+      const title = document.createElement('b');
+      title.textContent = f.querySelector('.question-text').textContent;
+      item.append(status, title);
+      const note = (prefix, radio) => {
+        const line = document.createElement('span');
+        line.textContent = prefix + radio.value + ') ' + radio.parentElement.querySelector('.answer-text').textContent;
+        item.append(line);
+      };
+      if (!ok) note('Ваш ответ: ', chosen);
+      note('Правильный ответ: ', correct);
+      review.append(item);
+    });
+    score.textContent = points + ' / ' + groups.length;
+    const message = document.getElementById('quiz-note');
+    message.textContent = points === groups.length ? 'Все ответы верны.' : 'Сверьте свои ответы с ключом ниже.';
+    form.hidden = true;
+    result.hidden = false;
+    score.focus();
+  });
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    form.reset();
+    review.replaceChildren();
+    score.textContent = '';
+    result.hidden = true;
+    form.hidden = false;
+    refresh();
+    groups[0].querySelector('input').focus();
+  });
+})();
+</script></body></html>
