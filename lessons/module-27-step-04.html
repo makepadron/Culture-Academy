@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<style>
+:root{color-scheme:dark;--ink:#f1eee9;--muted:#b0aea8;--rule:#393936;--paper:#121212;--mono:ui-monospace,Consolas,'Courier New',monospace;--sans:'Helvetica Neue','Segoe UI',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 86% 0,rgba(168,168,166,.075),transparent 30rem),#121212}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.skip{position:absolute;background:white;color:#111;top:.5rem;left:.5rem;transform:translateY(-200%);padding:.5rem 1rem;z-index:10}.skip:focus{transform:none}
+.wrap{width:min(1232px,calc(100% - 9vw));margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:84px;border-bottom:1px solid var(--rule)}
+.brand{font:650 17px/1 var(--sans);letter-spacing:-.05em;text-decoration:none}.brand span{font-weight:300;letter-spacing:-.045em}
+.micro,.crumbs,.kicker,.side h2,.counter{font:500 11px/1.55 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.micro,.crumbs,.side h2,.counter{color:var(--muted)}
+.hero{padding:clamp(34px,6.6vw,92px) 0 clamp(32px,5vw,62px)}
+.crumbs{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-transform:none;letter-spacing:.02em;margin:0 0 34px}
+.crumbs a{text-decoration:none}.crumbs a:hover,.back:hover{text-decoration:underline}
+.kicker{margin:0 0 13px;color:#c5c2bc}.hero h1{font-size:clamp(39px,5.75vw,79px);line-height:1.04;font-weight:450;letter-spacing:-.054em;max-width:22ch;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.reader{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(178px,.7fr) minmax(0,2.1fr);gap:clamp(28px,6vw,108px);align-items:start;padding:clamp(28px,4.6vw,65px) 0 70px}
+.side{position:sticky;top:24px;min-width:0}.side h2{margin:0 0 .65rem}.modname{font-size:19px;line-height:1.35;letter-spacing:-.023em;margin:.55em 0;max-width:22ch}
+.pips{display:flex;flex-flow:row wrap;gap:6px;max-width:244px;margin:20px 0}
+.pips a{display:grid;place-items:center;min-height:37px;min-width:37px;padding:4px;font:12px var(--mono);color:var(--muted);border:1px solid var(--rule);border-radius:4px;text-decoration:none}
+.pips a:hover{color:white;border-color:#aaa}.pips [aria-current=page]{background:#e8e7e4;color:#161616;border-color:#e8e7e4}
+.back{display:inline-flex;align-items:center;gap:8px;color:#e3e1dd;text-decoration:none;min-height:44px;font-size:14px}
+.content{width:min(100%,75ch);min-width:0;overflow-wrap:anywhere}
+article{font-size:clamp(17px,1.3vw,20px);line-height:1.73;letter-spacing:.002em;color:#dfdedb}
+article>:first-child{margin-top:0}article p{margin:0 0 1.15em}article h2,article h3,article h4{line-height:1.2;color:var(--ink);font-weight:550;letter-spacing:-.034em;margin:1.5em 0 .5em}
+article h2{font-size:1.52em}article h3{font-size:1.23em}article ul,article ol{padding-inline-start:1.5em;margin:0 0 1.3em}article li{margin:.48em 0;padding-left:.2em}
+article strong{color:#f5f4f1}article blockquote{margin:1.3em 0;padding:.3em 0 .3em 1em;border-left:2px solid #8e8d88}article blockquote p:last-child{margin:0}
+article table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.88em}td,th{padding:.5em .8em;border:1px solid var(--rule);text-align:left;vertical-align:top}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere}article code{font: .88em var(--mono)}article img{max-width:100%;height:auto}
+article details{padding:.75em 0;border-top:1px solid var(--rule)}article summary{cursor:pointer;color:var(--ink);font-weight:600}article details[open] summary{margin-bottom:.55em}
+.end{margin-top:clamp(42px,5.5vw,72px);border-top:1px solid var(--rule);padding-top:23px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:11px}
+.btn{display:inline-flex;gap:14px;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border:1px solid #615f5b;border-radius:8px;text-decoration:none;color:var(--ink);background:linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.022));font-weight:550;font-size:15px;transition:background .16s ease,color .16s ease}
+.btn:hover{background:#333331}.btn.next{background:#e9e8e5;border-color:#e9e8e5;color:#111}.btn.next:hover{background:white}
+.counter{display:block;margin:20px 0 0;text-transform:none;letter-spacing:.02em}
+@media(max-width:740px){.top{min-height:64px}.wrap{width:calc(100% - 36px)}.hero{padding-top:26px}.crumbs{margin-bottom:24px}.reader{grid-template-columns:1fr;gap:28px;padding-top:20px}.side{position:static;border-bottom:1px solid var(--rule);padding-bottom:14px}.side h2,.modname{display:none}.pips{max-width:none;margin:0 0 6px;gap:5px}.side .back{min-height:36px}.content{max-width:100%}.micro{font-size:10px}}
+@media(max-width:360px){.wrap{width:calc(100% - 28px)}.micro{letter-spacing:.025em}.btn{padding:9px 11px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{body{background:white;color:black}.top,.side,.crumbs,.end,.skip{display:none}.wrap,.content{width:100%;max-width:none}.reader{display:block;border:none}.hero{padding:0 0 1rem}.hero h1{font-size:28pt}.kicker,article,article strong,article h2,article h3{color:black}article{font-size:11pt}}
+</style><link rel="stylesheet" href="../assets/module-cover.css">
+<title>Обратная связь: ценность и пределы · Урок 27.04 | Culture Academy</title>
+<meta name="description" content="Обратная связь: ценность и пределы. Распределяйте поступающие на свои площадки обращения по теме: «часы», «адрес», «контакты», «статус заказа». Учитывайте…">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Culture Academy">
+<meta property="og:title" content="Обратная связь: ценность и пределы · Урок 27.04 | Culture Academy">
+<meta property="og:description" content="Обратная связь: ценность и пределы. Распределяйте поступающие на свои площадки обращения по теме: «часы», «адрес», «контакты», «статус заказа». Учитывайте…">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Обратная связь: ценность и пределы · Урок 27.04 | Culture Academy">
+<meta name="twitter:description" content="Обратная связь: ценность и пределы. Распределяйте поступающие на свои площадки обращения по теме: «часы», «адрес», «контакты», «статус заказа». Учитывайте…">
+<script type="application/ld+json" id="ca-schema">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"#learning-resource","name":"Обратная связь: ценность и пределы","description":"Обратная связь: ценность и пределы. Распределяйте поступающие на свои площадки обращения по теме: «часы», «адрес», «контакты», «статус заказа». Учитывайте…","url":"module-27-step-04.html","inLanguage":"ru","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@id":"module-27.html#learning-resource"},"provider":{"@id":"../#academy"}},{"@type":"BreadcrumbList","@id":"#seo-breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"../"},{"@type":"ListItem","position":2,"name":"Каталог","item":"../#mist-screen"},{"@type":"ListItem","position":3,"name":"Мониторинг бренда и цифровой след организации","item":"module-27.html"},{"@type":"ListItem","position":4,"name":"Обратная связь: ценность и пределы"}]}]}</script>
+<link rel="preload" as="image" href="../assets/module-cover.png" fetchpriority="high">
+<!-- CA_PUBLIC_URLS -->
+<!-- /CA_PUBLIC_URLS -->
+<link rel="icon" type="image/svg+xml" href="../assets/academy-icon.svg">
+</head><body data-module-step="4">
+<a class="skip" href="#material">К учебному материалу</a>
+<div class="wrap"><header class="top"><a class="brand" href="../index.html" aria-label="Culture Academy, на главную">Culture <span>Academy</span></a><span class="micro">Открытая академия / OSINT</span></header>
+<main><header class="hero"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span aria-hidden="true">/</span><a href="../index.html#mist-screen">Каталог</a><span aria-hidden="true">/</span><span>Модуль 27</span></nav>
+<p class="kicker">Учебный материал &nbsp;·&nbsp; Страница 4 из 9</p><h1>Обратная связь: ценность и пределы</h1></header>
+<section class="reader" aria-label="Чтение модуля"><aside class="side" aria-label="Навигация по модулю"><h2>Модуль 27</h2><p class="modname">Мониторинг бренда и цифровой след организации</p>
+<nav class="pips" aria-label="Страницы модуля"><a href="module-27.html" aria-label="Страница 1 из 9">01</a><a href="module-27-step-02.html" aria-label="Страница 2 из 9">02</a><a href="module-27-step-03.html" aria-label="Страница 3 из 9">03</a><a href="module-27-step-04.html" aria-label="Страница 4 из 9" aria-current="page">04</a><a href="module-27-step-05.html" aria-label="Страница 5 из 9">05</a><a href="module-27-step-06.html" aria-label="Страница 6 из 9">06</a><a href="module-27-step-07.html" aria-label="Страница 7 из 9">07</a><a href="module-27-step-08.html" aria-label="Страница 8 из 9">08</a><a href="module-27-step-09.html" aria-label="Страница 9 из 9">09</a></nav><a href="../index.html#mist-screen" class="back"><span aria-hidden="true">↖</span> Вернуться в каталог</a></aside>
+<div class="content"><article id="material" tabindex="-1" aria-label="Обратная связь: ценность и пределы"><p>Распределяйте поступающие на свои площадки обращения по теме: «часы», «адрес», «контакты», «статус заказа». Учитывайте дату и канал. Не собирайте профили авторов и не объединяйте их историю на разных площадках.</p>
+<p>В понедельник пришло три обращения о времени закрытия. Это три обращения, а не доказательство трёх независимых ошибок. Если они относятся к одной старой памятке, зарегистрируйте один случай с тремя сигналами. Отсутствие жалоб также не доказывает, что в опубликованных сведениях нет ошибок.</p></article>
+<footer class="end"><nav class="row" aria-label="Переход между страницами"><a class="btn" href="module-27-step-03.html" rel="prev"><span aria-hidden="true">←</span> Назад</a>
+<a class="btn next" href="module-27-step-05.html" rel="next">Продолжить <span aria-hidden="true">→</span></a></nav><p class="counter" id="module-progress">Страница 4 из 9 · Модуль 27</p></footer></div>
+</section></main></div><script src="module-27-progress.js" defer></script></body></html>
