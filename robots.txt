@@ -1,0 +1,65 @@
+# Culture Academy — crawler policy
+# Public educational pages may be crawled for search and AI answer discovery.
+# Sitemap: https://makepadron.github.io/Culture-Academy/sitemap.xml
+
+User-agent: *
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# OpenAI: allow ChatGPT Search and user-requested page retrieval.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# OpenAI model-training crawler: blocked; independent from ChatGPT Search.
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic: allow Claude web search and user-requested retrieval.
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: Claude-User
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Anthropic model-training crawler: blocked.
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity: allow search indexing and user-requested retrieval.
+User-agent: PerplexityBot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Google Search can crawl normally. Google-Extended is a product token,
+# not a separate crawler; allowing it permits eligible generative-AI uses.
+User-agent: Googlebot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: Google-Extended
+Allow: /
+
+# Apple: allow ordinary search crawling; block the extended AI-training token.
+User-agent: Applebot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# Common Crawl dataset crawler: blocked to limit bulk dataset collection.
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://makepadron.github.io/Culture-Academy/sitemap.xml
