@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /lessons/*-quiz.html
-Disallow: /lessons/*-progress.js
-
-Sitemap: https://makepadron.github.io/Culture-Academy/sitemap.xml
