@@ -1,12 +1,29 @@
-# Culture Academy — crawler policy
-# Public educational pages may be crawled for search and AI answer discovery.
+# Culture Academy — search and AI crawler policy
+# Public educational pages are available for search indexing and AI answer discovery.
+# Robots.txt controls crawling, not guaranteed indexing, ranking, or AI citations.
+# Site: https://makepadron.github.io/Culture-Academy/
 # Sitemap: https://makepadron.github.io/Culture-Academy/sitemap.xml
 
 User-agent: *
 Allow: /
 Disallow: /lessons/*-progress.js
 
-# OpenAI: allow ChatGPT Search and user-requested page retrieval.
+# Google Search, AI Overviews and AI Mode
+User-agent: Googlebot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Gemini grounding and eligible model uses outside Google Search.
+# Allowing Google-Extended also permits eligible training/grounding uses.
+User-agent: Google-Extended
+Allow: /
+
+# Bing Search and Microsoft Copilot discovery/grounding
+User-agent: Bingbot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# OpenAI — ChatGPT Search and retrieval
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /lessons/*-progress.js
@@ -15,11 +32,11 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /lessons/*-progress.js
 
-# OpenAI model-training crawler: blocked; independent from ChatGPT Search.
+# OpenAI model-training crawler blocked separately
 User-agent: GPTBot
 Disallow: /
 
-# Anthropic: allow Claude web search and user-requested retrieval.
+# Anthropic — Claude search and user-requested retrieval
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /lessons/*-progress.js
@@ -28,11 +45,11 @@ User-agent: Claude-User
 Allow: /
 Disallow: /lessons/*-progress.js
 
-# Anthropic model-training crawler: blocked.
+# Anthropic model-training crawler blocked separately
 User-agent: ClaudeBot
 Disallow: /
 
-# Perplexity: allow search indexing and user-requested retrieval.
+# Perplexity search and user-requested retrieval
 User-agent: PerplexityBot
 Allow: /
 Disallow: /lessons/*-progress.js
@@ -41,24 +58,57 @@ User-agent: Perplexity-User
 Allow: /
 Disallow: /lessons/*-progress.js
 
-# Google Search can crawl normally. Google-Extended is a product token,
-# not a separate crawler; allowing it permits eligible generative-AI uses.
-User-agent: Googlebot
+# Yandex Search and Alice AI answers
+User-agent: YandexBot
 Allow: /
 Disallow: /lessons/*-progress.js
 
-User-agent: Google-Extended
+User-agent: YandexAdditionalBot
 Allow: /
+Disallow: /lessons/*-progress.js
 
-# Apple: allow ordinary search crawling; block the extended AI-training token.
+User-agent: YandexAdditional
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Meta AI search indexing and Meta external content crawler
+User-agent: Meta-WebIndexer
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Apple Search, Siri, Spotlight and Safari suggestions
 User-agent: Applebot
 Allow: /
 Disallow: /lessons/*-progress.js
 
+# Apple foundation-model training token blocked separately
 User-agent: Applebot-Extended
 Disallow: /
 
-# Common Crawl dataset crawler: blocked to limit bulk dataset collection.
+# DuckDuckGo search and AI answer discovery
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Mistral AI user-requested retrieval
+User-agent: MistralAI-User
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Amazon crawler
+User-agent: Amazonbot
+Allow: /
+Disallow: /lessons/*-progress.js
+
+# Common Crawl bulk dataset crawler blocked
 User-agent: CCBot
 Disallow: /
 
