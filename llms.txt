@@ -1,0 +1,60 @@
+# Culture Academy
+
+> Бесплатная русскоязычная образовательная платформа по OSINT и цифровой разведке.
+
+Culture Academy содержит 30 учебных модулей: от основ OSINT, поиска и верификации информации до SOCMINT, GEOINT, графового анализа, инфраструктурной разведки, цифровой форензики и подготовки аналитических отчётов.
+
+## Основные принципы
+
+- Работа с открытыми и законно доступными источниками.
+- Проверка сведений по первоисточникам и независимым подтверждениям.
+- Разделение фактов, предположений и неизвестного.
+- Минимизация персональных данных и соблюдение ограничений доступа.
+- Воспроизводимость исследовательского процесса.
+
+## Основные страницы
+
+- [Главная и каталог курсов](https://makepadron.github.io/Culture-Academy/)
+- [Гайд: что такое OSINT](https://makepadron.github.io/Culture-Academy/guides/osint.html)
+- [Об авторе](https://makepadron.github.io/Culture-Academy/#about)
+- [Частые вопросы](https://makepadron.github.io/Culture-Academy/#faq)
+- [Карта сайта](https://makepadron.github.io/Culture-Academy/sitemap.xml)
+
+## Контакты и официальные профили
+
+- Telegram автора: https://t.me/cli_intelligence
+- TikTok автора: https://www.tiktok.com/@operationsecurlty
+- YouTube автора: https://www.youtube.com/@psychointelligence
+
+## Учебные модули
+
+- [Что такое OSINT и зачем он нужен | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-01.html)
+- [Правовые и этические границы | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-02.html)
+- [Основы интернета и веба | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-03.html)
+- [Операционная безопасность (OPSEC) | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-04.html)
+- [Поисковые операторы (Google Dorks) | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-05.html)
+- [Поиск по имени, email и телефону | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-06.html)
+- [Анализ доменов и сайтов | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-07.html)
+- [Обратный поиск изображений | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-08.html)
+- [SOCMINT: анализ социальных сетей | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-09.html)
+- [Перекрёстная проверка аккаунтов (username enumeration) | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-10.html)
+- [Анализ метаданных (EXIF) | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-11.html)
+- [Поиск устройств и инфраструктуры (Shodan, Censys) | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-12.html)
+- [Реестры, утечки и архивы | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-13.html)
+- [Верификация и борьба с дезинформацией | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-14.html)
+- [Структурирование и презентация результатов | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-15.html)
+- [Продвинутый графовый анализ и Maltego | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-16.html)
+- [Автоматизация OSINT: API, CLI и пайплайны | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-17.html)
+- [Продвинутый GEOINT: геолокация и хронолокация | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-18.html)
+- [Telegram и закрытые сообщества: глубокая разведка | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-19.html)
+- [Dark web, paste-сайты и мониторинг утечек | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-20.html)
+- [Финансовый OSINT и анализ публичных транзакций | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-21.html)
+- [Продвинутая инфраструктурная разведка | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-22.html)
+- [Форензика изображений и видео, deepfake | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-23.html)
+- [Корпоративная разведка и due diligence | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-24.html)
+- [Профессиональный отчёт, правовая защита и рецензирование | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-25.html)
+- [Социальная инженерия и OSINT-риски для организаций | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-26.html)
+- [Мониторинг бренда и цифровой след организации | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-27.html)
+- [OSINT в журналистике и расследованиях | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-28.html)
+- [OSINT в правоохранительной и гуманитарной деятельности | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-29.html)
+- [Построение личной OSINT-лаборатории и безопасность исследователя | Culture Academy](https://makepadron.github.io/Culture-Academy/lessons/module-30.html)
