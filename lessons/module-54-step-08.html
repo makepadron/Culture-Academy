@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+:root{color-scheme:dark;--ink:#f1eee9;--muted:#b0aea8;--rule:#393936;--paper:#121212;--mono:ui-monospace,Consolas,'Courier New',monospace;--sans:'Helvetica Neue','Segoe UI',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 86% 0,rgba(168,168,166,.075),transparent 30rem),#121212}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.skip{position:absolute;background:white;color:#111;top:.5rem;left:.5rem;transform:translateY(-200%);padding:.5rem 1rem;z-index:10}.skip:focus{transform:none}
+.wrap{width:min(1232px,calc(100% - 9vw));margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:84px;border-bottom:1px solid var(--rule)}
+.brand{font:650 17px/1 var(--sans);letter-spacing:-.05em;text-decoration:none}.brand span{font-weight:300;letter-spacing:-.045em}
+.micro,.crumbs,.kicker,.side h2,.counter{font:500 11px/1.55 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.micro,.crumbs,.side h2,.counter{color:var(--muted)}
+.hero{padding:clamp(34px,6.6vw,92px) 0 clamp(32px,5vw,62px)}
+.crumbs{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-transform:none;letter-spacing:.02em;margin:0 0 34px}
+.crumbs a{text-decoration:none}.crumbs a:hover,.back:hover{text-decoration:underline}
+.kicker{margin:0 0 13px;color:#c5c2bc}.hero h1{font-size:clamp(39px,5.75vw,79px);line-height:1.04;font-weight:450;letter-spacing:-.054em;max-width:22ch;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.reader{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(178px,.7fr) minmax(0,2.1fr);gap:clamp(28px,6vw,108px);align-items:start;padding:clamp(28px,4.6vw,65px) 0 70px}
+.side{position:sticky;top:24px;min-width:0}.side h2{margin:0 0 .65rem}.modname{font-size:19px;line-height:1.35;letter-spacing:-.023em;margin:.55em 0;max-width:22ch}
+.pips{display:flex;flex-flow:row wrap;gap:6px;max-width:244px;margin:20px 0}
+.pips a{display:grid;place-items:center;min-height:37px;min-width:37px;padding:4px;font:12px var(--mono);color:var(--muted);border:1px solid var(--rule);border-radius:4px;text-decoration:none}
+.pips a:hover{color:white;border-color:#aaa}.pips [aria-current=page]{background:#e8e7e4;color:#161616;border-color:#e8e7e4}
+.back{display:inline-flex;align-items:center;gap:8px;color:#e3e1dd;text-decoration:none;min-height:44px;font-size:14px}
+.content{width:min(100%,75ch);min-width:0;overflow-wrap:anywhere}
+article{font-size:clamp(17px,1.3vw,20px);line-height:1.73;letter-spacing:.002em;color:#dfdedb}
+article>:first-child{margin-top:0}article p{margin:0 0 1.15em}article h2,article h3,article h4{line-height:1.2;color:var(--ink);font-weight:550;letter-spacing:-.034em;margin:1.5em 0 .5em}
+article h2{font-size:1.52em}article h3{font-size:1.23em}article ul,article ol{padding-inline-start:1.5em;margin:0 0 1.3em}article li{margin:.48em 0;padding-left:.2em}
+article strong{color:#f5f4f1}article blockquote{margin:1.3em 0;padding:.3em 0 .3em 1em;border-left:2px solid #8e8d88}article blockquote p:last-child{margin:0}
+article table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.88em}td,th{padding:.5em .8em;border:1px solid var(--rule);text-align:left;vertical-align:top}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere}article code{font: .88em var(--mono)}article img{max-width:100%;height:auto}
+article details{padding:.75em 0;border-top:1px solid var(--rule)}article summary{cursor:pointer;color:var(--ink);font-weight:600}article details[open] summary{margin-bottom:.55em}
+.end{margin-top:clamp(42px,5.5vw,72px);border-top:1px solid var(--rule);padding-top:23px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:11px}
+.btn{display:inline-flex;gap:14px;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border:1px solid #615f5b;border-radius:8px;text-decoration:none;color:var(--ink);background:linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.022));font-weight:550;font-size:15px;transition:background .16s ease,color .16s ease}
+.btn:hover{background:#333331}.btn.next{background:#e9e8e5;border-color:#e9e8e5;color:#111}.btn.next:hover{background:white}
+.counter{display:block;margin:20px 0 0;text-transform:none;letter-spacing:.02em}
+@media(max-width:740px){.top{min-height:64px}.wrap{width:calc(100% - 36px)}.hero{padding-top:26px}.crumbs{margin-bottom:24px}.reader{grid-template-columns:1fr;gap:28px;padding-top:20px}.side{position:static;border-bottom:1px solid var(--rule);padding-bottom:14px}.side h2,.modname{display:none}.pips{max-width:none;margin:0 0 6px;gap:5px}.side .back{min-height:36px}.content{max-width:100%}.micro{font-size:10px}}
+@media(max-width:360px){.wrap{width:calc(100% - 28px)}.micro{letter-spacing:.025em}.btn{padding:9px 11px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{body{background:white;color:black}.top,.side,.crumbs,.end,.skip{display:none}.wrap,.content{width:100%;max-width:none}.reader{display:block;border:none}.hero{padding:0 0 1rem}.hero h1{font-size:28pt}.kicker,article,article strong,article h2,article h3{color:black}article{font-size:11pt}}
+
+/* Ten editorial lesson compositions. The layout changes with the learning task, not randomly. */
+.lesson-visual{margin:0 0 24px}
+.lesson-visual .eyebrow{font:11px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+.lesson-visual .lead{font-size:clamp(20px,2vw,27px);line-height:1.35;letter-spacing:-.025em;color:#f4f2ee;max-width:62ch}
+.lesson-visual .panel{border:1px solid #444;border-radius:12px;background:linear-gradient(145deg,#222,#171717);padding:20px;margin:18px 0}
+.lesson-visual .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson-visual .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lesson-visual .tile{padding:16px;border:1px solid #454545;border-radius:9px;background:#1c1c1c}
+.lesson-visual .tile b{display:block;color:#f4f2ee;margin-bottom:7px}
+.lesson-visual .tile p{font-size:14px;line-height:1.55;color:#c9c7c2;margin:0}
+.lesson-visual .step-list{counter-reset:step;list-style:none;padding:0}
+.lesson-visual .step-list li{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:14px;padding:14px 0;border-top:1px solid #3c3c3c}
+.lesson-visual .step-list li:before{content:counter(step,decimal-leading-zero);font:13px ui-monospace,monospace;color:#aaa}
+.lesson-visual .callout{border-left:3px solid #c9c6be;padding:13px 17px;background:#ffffff0a;color:#ddd;margin:18px 0}
+.lesson-visual .data-table{width:100%;border-collapse:collapse;font-size:14px}
+.lesson-visual .data-table th,.lesson-visual .data-table td{padding:12px;border-bottom:1px solid #444;text-align:left;vertical-align:top}
+.lesson-visual .data-table th{color:#aaa;font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.lesson-visual .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.lesson-visual .flow span{flex:1;min-width:120px;padding:14px;border:1px solid #555;border-radius:8px;background:#202020;font-size:14px}
+.lesson-visual .flow span+span:before{content:"→";color:#aaa;margin-right:8px}
+.lesson-visual .metric{font-size:30px;letter-spacing:-.04em;color:#f4f2ee}
+.lesson-visual .muted{color:#aaa;font-size:14px}
+.lesson-visual .worksheet{border:1px dashed #666;border-radius:10px;padding:18px;background:#ffffff05}
+.lesson-visual details{border-top:1px solid #444;padding:13px 0}
+.lesson-visual summary{cursor:pointer;color:#f0eee9;font-weight:650}
+.lesson-visual .tag{display:inline-block;border:1px solid #555;border-radius:999px;padding:4px 9px;margin:3px;font:11px ui-monospace,monospace;color:#ccc}
+@media(max-width:680px){.lesson-visual .grid2,.lesson-visual .grid3{grid-template-columns:1fr}.lesson-visual .flow{display:grid}.lesson-visual .flow span{min-width:0}}
+</style><link href="../assets/module-cover.css" rel="stylesheet"/>
+<title>Практический сценарий: постановка задачи · Модуль 54 | Culture Academy</title>
+<meta content="Threat Intelligence и MITRE ATT&amp;CK: практический сценарий: постановка. Учебный материал Culture Academy по направлению кибербезопасность, с практическими заданиями и проверкой результатов." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="article" property="og:type"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="Culture Academy" property="og:site_name"/>
+<meta content="Threat Intelligence и MITRE ATT&amp;CK | Кибербезопасность | Академия" property="og:title"/>
+<meta content="Что такое OSINT и чем он отличается от обычного поиска? Научитесь ставить вопрос, отличать факт от предположения и обосновывать ответ открытыми источниками." property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Threat Intelligence и MITRE ATT&amp;CK | Кибербезопасность | Академия" name="twitter:title"/>
+<meta content="Что такое OSINT и чем он отличается от обычного поиска? Научитесь ставить вопрос, отличать факт от предположения и обосновывать ответ открытыми источниками." name="twitter:description"/>
+<link as="image" fetchpriority="high" href="../assets/module-cover.png" rel="preload"/>
+<!-- CA_PUBLIC_URLS -->
+<link href="https://makepadron.github.io/Culture-Academy/lessons/module-54-step-08.html" rel="canonical"/>
+<meta content="https://makepadron.github.io/Culture-Academy/lessons/module-01.html" property="og:url"/>
+<meta content="https://makepadron.github.io/Culture-Academy/assets/module-cover.png" property="og:image"/>
+<meta content="Обложка учебных материалов Culture Academy" property="og:image:alt"/>
+<meta content="1500" property="og:image:width"/>
+<meta content="1052" property="og:image:height"/>
+<meta content="https://makepadron.github.io/Culture-Academy/assets/module-cover.png" name="twitter:image"/>
+<meta content="Обложка учебных материалов Culture Academy" name="twitter:image:alt"/>
+<!-- /CA_PUBLIC_URLS -->
+<link href="../assets/academy-icon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="Culture Academy" name="author"/><meta content="strict-origin-when-cross-origin" name="referrer"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "@id": "https://makepadron.github.io/Culture-Academy/lessons/module-54-step-08.html#learning-resource", "name": "Threat Intelligence и MITRE ATT&CK — Практический сценарий: постановка", "description": "Threat Intelligence и MITRE ATT&CK: практический сценарий: постановка. Учебный материал Culture Academy по направлению кибербезопасность, с практическими заданиями и проверкой результатов.", "url": "https://makepadron.github.io/Culture-Academy/lessons/module-54-step-08.html", "inLanguage": "ru", "isAccessibleForFree": true, "learningResourceType": "Lesson", "educationalLevel": "Beginner to advanced", "isPartOf": {"@type": "Course", "name": "Программа кибербезопасности", "url": "https://makepadron.github.io/Culture-Academy/cybersecurity.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://makepadron.github.io/Culture-Academy/"}, {"@type": "ListItem", "position": 2, "name": "Кибербезопасность", "item": "https://makepadron.github.io/Culture-Academy/cybersecurity.html"}, {"@type": "ListItem", "position": 3, "name": "Модуль 54: Threat Intelligence и MITRE ATT&CK", "item": "https://makepadron.github.io/Culture-Academy/lessons/module-54.html"}, {"@type": "ListItem", "position": 4, "name": "Практический сценарий: постановка", "item": "https://makepadron.github.io/Culture-Academy/lessons/module-54-step-08.html"}]}]}</script></head><body data-module-id="54" data-module-step="8" data-module-total="15">
+<a class="skip" href="#material">К учебному материалу</a>
+<div class="wrap"><header class="top"><a aria-label="Culture Academy, на главную" class="brand" href="../index.html">Culture <span>Academy</span></a><span class="micro">Открытая академия / OSINT</span></header>
+<main><header class="hero"><nav aria-label="Хлебные крошки" class="crumbs"><a href="../index.html">Главная</a><span aria-hidden="true">/</span><a href="../index.html#catalog">Каталог</a><span aria-hidden="true">/</span><span>Кибербезопасность · Модуль 54</span></nav>
+<p class="kicker">Кибербезопасность · Страница 8 из 15</p><h1>Практический сценарий: постановка</h1></header>
+<section aria-label="Чтение модуля" class="reader"><aside aria-label="Навигация по модулю" class="side"><h2>Модуль 54</h2><p class="modname">Threat Intelligence и MITRE ATT&amp;CK</p>
+<nav aria-label="Страницы модуля" class="pips"><a aria-label="Страница 1" href="module-54.html">01</a><a aria-label="Страница 2" href="module-54-step-02.html">02</a><a aria-label="Страница 3" href="module-54-step-03.html">03</a><a aria-label="Страница 4" href="module-54-step-04.html">04</a><a aria-label="Страница 5" href="module-54-step-05.html">05</a><a aria-label="Страница 6" href="module-54-step-06.html">06</a><a aria-label="Страница 7" href="module-54-step-07.html">07</a><a aria-current="page" aria-label="Страница 8" href="module-54-step-08.html">08</a><a aria-label="Страница 9" href="module-54-step-09.html">09</a><a aria-label="Страница 10" href="module-54-step-10.html">10</a><a aria-label="Страница 11" href="module-54-step-11.html">11</a><a aria-label="Страница 12" href="module-54-step-12.html">12</a><a aria-label="Страница 13" href="module-54-step-13.html">13</a><a aria-label="Страница 14" href="module-54-step-14.html">14</a><a aria-label="Страница 15" href="module-54-step-15.html">15</a></nav><a class="back" href="../index.html#catalog"><span aria-hidden="true">↖</span> Вернуться в каталог</a></aside>
+<div class="content presentation-1"><article aria-label="Практический сценарий: постановка задачи" class="lesson-article layout-1" id="material" tabindex="-1"><h2>Практический сценарий: постановка задачи</h2>
+<p class="lead"><strong>Модуль 54: Цель, результаты и границы темы.</strong> В этом уроке изучается threat intelligence и mitre att&amp;ck: преобразование разведданных об угрозах в детектирование. Работа строится на проверяемых действиях, фиксированных входных данных и воспроизводимом результате. В этом модуле вы пройдёте от модели предметной области до самостоятельной лаборатории и отчёта.</p>
+<h3>Результат обучения</h3><p>После этой страницы вы должны уметь применить метод к ограниченной учебной задаче, объяснить каждый шаг и показать артефакт, по которому результат можно независимо проверить. Успех — это не сам факт запуска инструмента, а корректно обоснованный вывод.</p>
+<h3>Ключевая методика</h3><p>Переведите расплывчатый запрос в проверяемую задачу. Определите владельца, цель, активы, границы, критерии успеха, исключения и условия остановки.</p>
+<ol><li><strong>Определите вопрос.</strong> Запишите, что именно требуется установить, для кого готовится результат и какое решение он должен поддержать.</li><li><strong>Проверьте вход.</strong> Установите происхождение данных, дату, формат, полноту и допустимость использования.</li><li><strong>Выберите метод.</strong> Объясните, почему выбранный подход отвечает на вопрос и какие альтернативы были отвергнуты.</li><li><strong>Выполните контролируемую проверку.</strong> Сохраните исходные данные и не меняйте одновременно несколько условий.</li><li><strong>Проверьте вывод.</strong> Сопоставьте его с независимым источником или ручной проверкой.</li></ol>
+<h3>Инструменты и источники</h3><p>Для этого модуля указаны следующие средства: <strong>MITRE ATT&amp;CK, STIX/TAXII, MISP, OpenCTI, Sigma</strong>. Используйте только те из них, которые действительно нужны для текущего вопроса.</p><ul><li><strong>MITRE ATT&amp;CK</strong> — изучите назначение, формат входа, формат вывода и ограничения именно этой версии.</li><li><strong>STIX/TAXII</strong> — изучите назначение, формат входа, формат вывода и ограничения именно этой версии.</li><li><strong>MISP</strong> — изучите назначение, формат входа, формат вывода и ограничения именно этой версии.</li><li><strong>OpenCTI</strong> — изучите назначение, формат входа, формат вывода и ограничения именно этой версии.</li><li><strong>Sigma</strong> — изучите назначение, формат входа, формат вывода и ограничения именно этой версии.</li></ul><p>Не считайте название инструмента гарантией результата. Проверьте официальную документацию, дату последнего обновления, поддерживаемую ОС, лицензию, сетевые обращения и требования к учётным данным. Если средство недоступно, зафиксируйте это как ограничение, а не заменяйте его случайным аналогом.</p>
+<h3>Команды и воспроизводимость</h3><p>Перед запуском проверьте версию и справку. Универсальные команды для фиксации среды:</p><pre><code>python --version
+# Linux/macOS
+sha256sum evidence.txt
+# Windows PowerShell
+Get-FileHash .\evidence.txt -Algorithm SHA256</code></pre><p>Эти команды не выполняяют предметную проверку; они фиксируют среду и целостность учебного файла. Предметные команды берите из документации конкретного инструмента и запускайте только на разрешённой цели. Сохраняйте точную команду, stdout, stderr, код завершения и время.</p>
+<h3>Практический разбор</h3><p><strong>Сценарий:</strong> Сформулируйте цель одним предложением, затем подготовьте scope, перечень входных данных, риски, план действий и ожидаемые артефакты. Для пентеста требуется явное разрешение и точные цели.</p><p>Сначала сформулируйте ожидаемый результат до запуска. Затем выполните минимальный набор действий, сохраните исходный вывод и проверьте его независимым способом. Если результат не совпадает с ожиданием, не скрывайте расхождение: опишите возможные причины и дополнительные проверки.</p>
+<h3>Как оценивать результат</h3><ul><li><strong>Наблюдение:</strong> что именно содержится в источнике или выводе инструмента.</li><li><strong>Интерпретация:</strong> какое значение наблюдение имеет в контексте задачи.</li><li><strong>Ограничение:</strong> чего эти данные не подтверждают.</li><li><strong>Уверенность:</strong> высокая, средняя или низкая — с объяснением причины.</li><li><strong>Следующий шаг:</strong> какая проверка позволит уменьшить неопределённость.</li></ul>
+<h3>Типовые ошибки и контроль качества</h3><ul><li>Смешение факта и предположения или вывод без первичного источника.</li><li>Использование устаревшей версии или параметров из другой версии документации.</li><li>Отсутствие даты, часового пояса, контекста и точных входных данных.</li><li>Потеря исходного вывода после нормализации или ручного редактирования.</li><li>Игнорирование ограничений доступа, неполноты источника и возможных ложных срабатываний.</li></ul>
+<h3>Самостоятельная лабораторная работа</h3><p>Сформулируйте цель одним предложением, затем подготовьте scope, перечень входных данных, риски, план действий и ожидаемые артефакты. Для пентеста требуется явное разрешение и точные цели.</p><ol><li>Опишите цель, разрешённую среду и ограничения.</li><li>Составьте план из 4–7 конкретных шагов.</li><li>Выполните работу на синтетических данных, localhost или предоставленном стенде.</li><li>Сохраните необработанный результат и журнал выполнения.</li><li>Подтвердите ключевой вывод независимым способом.</li><li>Подготовьте короткий отчёт с ограничениями и рекомендациями.</li></ol>
+<h3>Критерии приёмки</h3><ul><li>Цель и границы задачи однозначны.</li><li>Все действия воспроизводимы по журналу.</li><li>Исходные артефакты сохранены и не подменены пересказом.</li><li>Вывод подтверждён, а неопределённость обозначена.</li><li>Рекомендации связаны с установленными фактами.</li></ul>
+<h3>Что необходимо сдать</h3><p>Карточка задачи, scope и критерии завершения.. Дополнительно приложите дату выполнения, версии средств, использованные источники и перечень ограничений. Не включайте пароли, токены, приватные ключи или лишние персональные данные.</p></article>
+<footer class="end"><nav aria-label="Переход между страницами" class="row"><a class="btn" href="module-54-step-07.html">← Назад</a>
+<a class="btn next" href="module-54-step-09.html" rel="next">Продолжить →</a></nav><p class="counter" id="module-progress">Пройдено: 0 из 15</p></footer></div>
+</section></main></div><script defer="" src="module-progress.js"></script></body></html>
