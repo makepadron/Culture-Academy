@@ -1,0 +1,82 @@
+# Culture Academy
+
+Бесплатная русскоязычная академия по OSINT, кибербезопасности и пентесту.
+На сайте представлены 90 модулей: 1–30 OSINT, 31–60 кибербезопасность, 61–90 пентест.
+Все практические технические действия выполняются только на собственных или явно разрешённых системах.
+
+## Основные страницы
+- [Главная и каталог](https://makepadron.github.io/Culture-Academy/)
+- [Гайд по OSINT](https://makepadron.github.io/Culture-Academy/guides/osint.html)
+- [Программа кибербезопасности](https://makepadron.github.io/Culture-Academy/cybersecurity.html)
+- [Программа пентеста](https://makepadron.github.io/Culture-Academy/pentest.html)
+- [Карта сайта](https://makepadron.github.io/Culture-Academy/sitemap.xml)
+
+## Направление: кибербезопасность
+- [Модуль 31: Архитектура информационной безопасности](https://makepadron.github.io/Culture-Academy/lessons/module-31.html)
+- [Модуль 32: Сети и протоколы для специалистов ИБ](https://makepadron.github.io/Culture-Academy/lessons/module-32.html)
+- [Модуль 33: Linux для специалистов кибербезопасности](https://makepadron.github.io/Culture-Academy/lessons/module-33.html)
+- [Модуль 34: Windows и внутренняя архитектура ОС](https://makepadron.github.io/Culture-Academy/lessons/module-34.html)
+- [Модуль 35: Криптография и управление ключами](https://makepadron.github.io/Culture-Academy/lessons/module-35.html)
+- [Модуль 36: Управление уязвимостями и патчами](https://makepadron.github.io/Culture-Academy/lessons/module-36.html)
+- [Модуль 37: Защита конечных устройств и EDR](https://makepadron.github.io/Culture-Academy/lessons/module-37.html)
+- [Модуль 38: Безопасность веб-приложений](https://makepadron.github.io/Culture-Academy/lessons/module-38.html)
+- [Модуль 39: Идентификация, аутентификация и IAM](https://makepadron.github.io/Culture-Academy/lessons/module-39.html)
+- [Модуль 40: Мониторинг безопасности и SIEM](https://makepadron.github.io/Culture-Academy/lessons/module-40.html)
+- [Модуль 41: Реагирование на инциденты](https://makepadron.github.io/Culture-Academy/lessons/module-41.html)
+- [Модуль 42: Сетевая защита и сегментация](https://makepadron.github.io/Culture-Academy/lessons/module-42.html)
+- [Модуль 43: Облачная безопасность](https://makepadron.github.io/Culture-Academy/lessons/module-43.html)
+- [Модуль 44: Резервное копирование и устойчивость](https://makepadron.github.io/Culture-Academy/lessons/module-44.html)
+- [Модуль 45: Политики, аудит и управление рисками](https://makepadron.github.io/Culture-Academy/lessons/module-45.html)
+- [Модуль 46: Безопасная разработка и DevSecOps](https://makepadron.github.io/Culture-Academy/lessons/module-46.html)
+- [Модуль 47: Безопасность контейнеров и Kubernetes](https://makepadron.github.io/Culture-Academy/lessons/module-47.html)
+- [Модуль 48: Почта и защита от социальной инженерии](https://makepadron.github.io/Culture-Academy/lessons/module-48.html)
+- [Модуль 49: Защита DNS и веб-периметра](https://makepadron.github.io/Culture-Academy/lessons/module-49.html)
+- [Модуль 50: Управление привилегированным доступом](https://makepadron.github.io/Culture-Academy/lessons/module-50.html)
+- [Модуль 51: Безопасность Wi-Fi и беспроводных сетей](https://makepadron.github.io/Culture-Academy/lessons/module-51.html)
+- [Модуль 52: Цифровая криминалистика: основы](https://makepadron.github.io/Culture-Academy/lessons/module-52.html)
+- [Модуль 53: Анализ журналов и телеметрии](https://makepadron.github.io/Culture-Academy/lessons/module-53.html)
+- [Модуль 54: Threat Intelligence и MITRE ATT&CK](https://makepadron.github.io/Culture-Academy/lessons/module-54.html)
+- [Модуль 55: Безопасность мобильных устройств](https://makepadron.github.io/Culture-Academy/lessons/module-55.html)
+- [Модуль 56: Защита данных и приватность](https://makepadron.github.io/Culture-Academy/lessons/module-56.html)
+- [Модуль 57: Архитектура Zero Trust](https://makepadron.github.io/Culture-Academy/lessons/module-57.html)
+- [Модуль 58: Непрерывность бизнеса и восстановление](https://makepadron.github.io/Culture-Academy/lessons/module-58.html)
+- [Модуль 59: Построение домашней SOC-лаборатории](https://makepadron.github.io/Culture-Academy/lessons/module-59.html)
+- [Модуль 60: Итоговый проект по защите инфраструктуры](https://makepadron.github.io/Culture-Academy/lessons/module-60.html)
+
+## Направление: пентест
+- [Модуль 61: Методология и правовые рамки пентеста](https://makepadron.github.io/Culture-Academy/lessons/module-61.html)
+- [Модуль 62: Построение лаборатории для тестирования](https://makepadron.github.io/Culture-Academy/lessons/module-62.html)
+- [Модуль 63: Разведка и картирование поверхности атаки](https://makepadron.github.io/Culture-Academy/lessons/module-63.html)
+- [Модуль 64: Сканирование и анализ сетевых сервисов](https://makepadron.github.io/Culture-Academy/lessons/module-64.html)
+- [Модуль 65: Анализ уязвимостей и валидация находок](https://makepadron.github.io/Culture-Academy/lessons/module-65.html)
+- [Модуль 66: Тестирование веб-приложений по OWASP](https://makepadron.github.io/Culture-Academy/lessons/module-66.html)
+- [Модуль 67: Аутентификация и контроль доступа в вебе](https://makepadron.github.io/Culture-Academy/lessons/module-67.html)
+- [Модуль 68: Безопасность API и тестирование интерфейсов](https://makepadron.github.io/Culture-Academy/lessons/module-68.html)
+- [Модуль 69: Тестирование конфигурации TLS и инфраструктуры](https://makepadron.github.io/Culture-Academy/lessons/module-69.html)
+- [Модуль 70: Тестирование Linux-систем в лаборатории](https://makepadron.github.io/Culture-Academy/lessons/module-70.html)
+- [Модуль 71: Тестирование Windows и Active Directory](https://makepadron.github.io/Culture-Academy/lessons/module-71.html)
+- [Модуль 72: Безопасность идентификации и Kerberos](https://makepadron.github.io/Culture-Academy/lessons/module-72.html)
+- [Модуль 73: Тестирование сетевой сегментации](https://makepadron.github.io/Culture-Academy/lessons/module-73.html)
+- [Модуль 74: Тестирование облачной инфраструктуры](https://makepadron.github.io/Culture-Academy/lessons/module-74.html)
+- [Модуль 75: Тестирование контейнеров и Kubernetes](https://makepadron.github.io/Culture-Academy/lessons/module-75.html)
+- [Модуль 76: Анализ исходного кода и SAST](https://makepadron.github.io/Culture-Academy/lessons/module-76.html)
+- [Модуль 77: Тестирование CI/CD и цепочки поставок](https://makepadron.github.io/Culture-Academy/lessons/module-77.html)
+- [Модуль 78: Тестирование мобильных приложений](https://makepadron.github.io/Culture-Academy/lessons/module-78.html)
+- [Модуль 79: Тестирование Wi-Fi в контролируемой среде](https://makepadron.github.io/Culture-Academy/lessons/module-79.html)
+- [Модуль 80: Проверка устойчивости к социальной инженерии](https://makepadron.github.io/Culture-Academy/lessons/module-80.html)
+- [Модуль 81: Эксплуатация подтверждённых дефектов: безопасная демонстрация](https://makepadron.github.io/Culture-Academy/lessons/module-81.html)
+- [Модуль 82: Постэксплуатационная оценка риска и очистка](https://makepadron.github.io/Culture-Academy/lessons/module-82.html)
+- [Модуль 83: Написание технических отчётов пентеста](https://makepadron.github.io/Culture-Academy/lessons/module-83.html)
+- [Модуль 84: Повторная проверка исправлений](https://makepadron.github.io/Culture-Academy/lessons/module-84.html)
+- [Модуль 85: Автоматизация безопасных проверок](https://makepadron.github.io/Culture-Academy/lessons/module-85.html)
+- [Модуль 86: Работа с Burp Suite в учебной лаборатории](https://makepadron.github.io/Culture-Academy/lessons/module-86.html)
+- [Модуль 87: Работа с Nmap и анализом сетевых результатов](https://makepadron.github.io/Culture-Academy/lessons/module-87.html)
+- [Модуль 88: Пентест инфраструктуры: комплексный сценарий](https://makepadron.github.io/Culture-Academy/lessons/module-88.html)
+- [Модуль 89: Этика, договор и профессиональная практика](https://makepadron.github.io/Culture-Academy/lessons/module-89.html)
+- [Модуль 90: Итоговый практический экзамен пентестера](https://makepadron.github.io/Culture-Academy/lessons/module-90.html)
+
+## Принципы обучения
+- Разделять наблюдения, интерпретации и гипотезы.
+- Сохранять воспроизводимые доказательства и версии инструментов.
+- Проверять технические утверждения по официальной документации.
+- Не выполнять активные проверки без разрешения владельца системы.
